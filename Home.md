@@ -1,1 +1,27 @@
-Welcome to the XiaoXue-Video-Tools wiki!
+# 欢迎使用小雪工具箱 (XiaoXue Video Tools)
+
+**小雪工具箱** 是一个基于 FFmpeg 和 Python (Gooey) 构建的轻量级视频处理工具，专为视频创作者设计。它提供了简洁的图形界面，无需记忆复杂的命令行参数，即可轻松完成视频压制、音频处理、封装转换等任务。
+
+## 主要功能
+
+*   **🎬 视频压制**: 支持 H.264/H.265 编码，提供多种画质预设（CRF/2-Pass），支持 NVENC 硬件加速。
+*   **🎵 音频工具**: 支持视频音轨替换、音频单独提取（转码或复制）。
+*   **📦 封装转换**: 此时 MP4/MKV/MOV 等容器格式互转，不重新编码，速度极快。
+*   **🔍 质量检测**: 批量扫描视频素材，检测分辨率、码率及 PR 兼容性问题。
+*   **🖼️ 图片工具**: 批量图片格式转换（支持 WebP/PNG/JPG 等）。
+*   **📂 效率工具**: 批量创建文件夹、批量序列化重命名文件。
+*   **🤖 自动通知**: 支持飞书和自定义 Webhook 通知，任务完成后自动推送到你的手机。
+
+## Wiki 导航
+
+*   **[安装指南 (Installation)](Installation)**: 如何下载、配置环境及运行。
+*   **[视频压制指南 (Video Encode)](Features-Video-Encode)**: 详解压制参数、兼容模式及 2-Pass 编码。
+*   **[音频工具使用 (Audio Tools)](Features-Audio-Tools)**: 音频替换与提取功能说明。
+*   **[封装与图片 (Remux & Image)](Features-Remux-Image)**: 格式转换相关功能。
+*   **[批量与效率工具 (Batch Tools)](Features-Batch-Tools)**: 重命名与文件夹创建。
+*   **[质量检测 (Quality Control)](Features-Quality-Control)**: 素材 QC 功能详解。
+*   **[通知设置 (Notification)](Features-Notification)**: 配置任务完成通知。
+*   **[常见问题 (FAQ)](FAQ)**: 故障排除与技巧。
+
+---
+*项目地址: [GitHub - XiaoXue-Video-Tools](https://github.com/xueayi/XiaoXue-Video-Tools)*
