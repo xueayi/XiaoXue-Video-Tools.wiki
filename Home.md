@@ -2,6 +2,13 @@
 
 **小雪工具箱** 是一个基于 FFmpeg 和 Python (Gooey) 构建的轻量级视频处理工具，专为视频创作者设计。它提供了简洁的图形界面，无需记忆复杂的命令行参数，即可轻松完成视频压制、音频处理、封装转换等任务。
 
+## 版本选择
+
+| 版本          | 说明                                     |
+| ------------- | ---------------------------------------- |
+| 标准版        | 体积较小，包含全部基础功能               |
+| Shield 增强版 | 额外包含 **露骨图片识别** 功能 (基于 AI) |
+
 ## 主要功能
 
 *   **视频压制**: 支持 H.264/H.265 编码，提供多种画质预设（CRF/2-Pass），支持 NVENC 硬件加速。
@@ -11,6 +18,7 @@
 *   **图片工具**: 批量图片格式转换（支持 WebP/PNG/JPG 等）。
 *   **效率工具**: 批量创建文件夹、批量序列化重命名文件。
 *   **自动通知**: 支持飞书和自定义 Webhook 通知，任务完成后自动推送到你的手机。
+*   **露骨图片识别** *(Shield 版)*: 识别 B 站过审风险图片，支持自动打码。
 
 ## Wiki 导航
 
@@ -20,8 +28,10 @@
 *   **[封装与图片 (Remux & Image)](Features-Remux-Image)**: 格式转换相关功能。
 *   **[批量与效率工具 (Batch Tools)](Features-Batch-Tools)**: 重命名与文件夹创建。
 *   **[质量检测 (Quality Control)](Features-Quality-Control)**: 素材 QC 功能详解。
+*   **[露骨图片识别 (Shield)](Features-Shield)**: B 站过审风险检测与自动打码 *(Shield 版)*。
 *   **[通知设置 (Notification)](Features-Notification)**: 配置任务完成通知。
 *   **[常见问题 (FAQ)](FAQ)**: 故障排除与技巧。
 
 ---
 *项目地址: [GitHub - XiaoXue-Video-Tools](https://github.com/xueayi/XiaoXue-Video-Tools)*
+
