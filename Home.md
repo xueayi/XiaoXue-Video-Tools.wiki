@@ -32,6 +32,11 @@
 *   **[通知设置 (Notification)](Features-Notification)**: 配置任务完成通知。
 *   **[常见问题 (FAQ)](FAQ)**: 故障排除与技巧。
 
+### 开发者文档
+
+*   **[开发指南 (Development Guide)](Development-Guide)**: 项目架构、如何添加新功能。
+*   **[维护规范 (Maintenance Guide)](Maintenance-Guide)**: 代码风格、提交规范、测试要求。
+
 ---
 *项目地址: [GitHub - XiaoXue-Video-Tools](https://github.com/xueayi/XiaoXue-Video-Tools)*
 
