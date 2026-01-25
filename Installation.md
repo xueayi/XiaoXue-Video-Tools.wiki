@@ -16,13 +16,13 @@
 如果您想通过源码运行或参与开发：
 
 1.  **安装 FFmpeg (可选)**:
-    源码运行需要系统环境中已配置 FFmpeg。
+    源码运行需要系统环境（环境变量或开发路径的bin目录下）中已配置 FFmpeg和FFprobe。
     1.  访问 [FFmpeg 官网下载页](https://ffmpeg.org/download.html) 或 [Gyan.dev](https://www.gyan.dev/ffmpeg/builds/) 下载最新发布的 **git-full** 版本。
     2.  将其 `bin` 文件夹路径添加至系统的 **PATH 环境变量**。
     3.  验证安装：打开 CMD 输入 `ffmpeg -version`。
     4.  另一种方式是保证开发路径的 `bin` 文件夹路径下有 `ffmpeg.exe`和`ffprobe.exe`。
 
-2.  **安装 Python**: 需要 Python 3.8 或更高版本。
+2.  **安装 Python**: 需要 Python 3.12 或更高版本。
 
 3.  **克隆仓库**:
     ```bash
