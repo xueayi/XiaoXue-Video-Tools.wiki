@@ -67,6 +67,7 @@
 │   ├── image_converter.py   # 图片格式转换
 │   ├── folder_creator.py    # 批量文件夹创建
 │   ├── batch_renamer.py     # 批量序列重命名
+│   ├── post_transfer.py     # 压制后文件分发模块
 │   ├── help_texts.py        # 使用说明文本
 │   └── executors/           # 执行器模块
 │       ├── video_executor.py    # 视频/音频执行
@@ -81,7 +82,9 @@
     ├── test_notify_config.py    # 通知配置测试
     ├── test_video_executor.py   # 视频执行器测试
     ├── test_file_executor.py    # 文件执行器测试
-    └── test_qc_executor.py      # QC 执行器测试
+    ├── test_qc_executor.py      # QC 执行器测试
+    ├── test_batch_renamer.py    # 批量重命名测试
+    └── test_post_transfer.py    # 文件分发模块测试
 ```
 
 ---
@@ -96,6 +99,7 @@
 | `src/notify_config.py` | 通知配置的加载、保存、发送         |
 | `src/presets.py`       | 编码器、分辨率、格式等预设值       |
 | `src/core.py`          | FFmpeg 命令构建和执行              |
+| `src/post_transfer.py` | 压制完成后文件的移动或复制         |
 | `src/executors/`       | 各功能的执行逻辑                   |
 
 ---
@@ -211,6 +215,16 @@ class TestExecuteMyFeature:
         # 测试基本执行流程
         pass
 ```
+
+### 步骤 7：更新文档
+
+- 更新wiki中的开发指南结构目录。
+
+- 更新wiki中的功能说明。
+
+- 更新CHANGELOG.md。
+
+- 更新help_texts.py。
 
 ---
 
