@@ -12,7 +12,7 @@
 ## 主要功能
 
 *   **视频压制**: 支持 H.264/H.265 编码，提供多种画质预设（CRF/2-Pass），支持 NVENC 硬件加速。
-*   **音频工具**: 支持视频音轨替换、音频单独提取（转码或复制）。
+*   **音频工具**: 支持视频音轨替换、音视频抽取（分离纯视频或纯音频，支持转码或复制）。
 *   **封装转换**: 此时 MP4/MKV/MOV 等容器格式互转，不重新编码，速度极快。
 *   **质量检测**: 批量扫描视频素材，检测分辨率、码率及 PR 兼容性问题。
 *   **图片工具**: 批量图片格式转换（支持 WebP/PNG/JPG 等）。
@@ -24,7 +24,7 @@
 
 *   **[安装指南 (Installation)](Installation)**: 如何下载、配置环境及运行。
 *   **[视频压制指南 (Video Encode)](Features-Video-Encode)**: 详解压制参数、兼容模式及 2-Pass 编码。
-*   **[音频工具使用 (Audio Tools)](Features-Audio-Tools)**: 音频替换与提取功能说明。
+*   **[音视频抽取与替换 (AV Tools)](Features-Audio-Video-Tools)**: 音码替换与音视频抽取功能说明。
 *   **[封装与图片 (Remux & Image)](Features-Remux-Image)**: 格式转换相关功能。
 *   **[批量与效率工具 (Batch Tools)](Features-Batch-Tools)**: 重命名与文件夹创建。
 *   **[质量检测 (Quality Control)](Features-Quality-Control)**: 素材 QC 功能详解。
