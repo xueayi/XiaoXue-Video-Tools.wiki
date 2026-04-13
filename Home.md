@@ -11,9 +11,10 @@
 
 ## 主要功能
 
-*   **视频压制**: 支持 H.264/H.265 编码，提供多种画质预设（CRF/2-Pass），支持 NVENC 硬件加速。
+*   **视频压制**: 支持 H.264/H.265 编码，提供多种画质预设（CRF/2-Pass），支持 NVENC 硬件加速。支持精确选择保留哪条音轨和字幕流。
 *   **音频工具**: 支持视频音轨替换、音视频抽取（分离纯视频或纯音频，支持转码或复制）。
-*   **封装转换**: 此时 MP4/MKV/MOV 等容器格式互转，不重新编码，速度极快。
+*   **封装转换**: 将 MP4/MKV/MOV 等容器格式互转，不重新编码，速度极快。支持精确选择保留哪些流，以及输出自定义格式。
+*   **媒体元数据检测**: 使用 `ffprobe` 查看视频/音频/图片的完整流信息，包括每条音频流和字幕流的编号、语言标签等，辅助精准选择音轨/字幕。
 *   **质量检测**: 批量扫描视频素材，检测分辨率、码率及 PR 兼容性问题。
 *   **图片工具**: 批量图片格式转换（支持 WebP/PNG/JPG 等）。
 *   **效率工具**: 批量创建文件夹、批量序列化重命名文件。
@@ -23,9 +24,10 @@
 ## Wiki 导航
 
 *   **[安装指南 (Installation)](Installation)**: 如何下载、配置环境及运行。
-*   **[视频压制指南 (Video Encode)](Features-Video-Encode)**: 详解压制参数、兼容模式及 2-Pass 编码。
-*   **[音视频抽取与替换 (AV Tools)](Features-Audio-Video-Tools)**: 音码替换与音视频抽取功能说明。
-*   **[封装与图片 (Remux & Image)](Features-Remux-Image)**: 格式转换相关功能。
+*   **[视频压制指南 (Video Encode)](Features-Video-Encode)**: 详解压制参数、音轨/字幕流选择、兼容模式及 2-Pass 编码。
+*   **[音视频抽取与替换 (AV Tools)](Features-Audio-Video-Tools)**: 音轨替换与音视频抽取功能说明。
+*   **[封装与图片 (Remux & Image)](Features-Remux-Image)**: 格式转换、流选择、自定义格式等功能。
+*   **[媒体元数据检测 (Media Probe)](Features-Media-Probe)**: 使用 ffprobe 查看媒体文件的完整流信息，辅助音轨/字幕精确选择。
 *   **[批量与效率工具 (Batch Tools)](Features-Batch-Tools)**: 重命名与文件夹创建。
 *   **[质量检测 (Quality Control)](Features-Quality-Control)**: 素材 QC 功能详解。
 *   **[露骨图片识别 (Shield)](Features-Shield)**: B 站过审风险检测与自动打码 *(Shield 版)*。
