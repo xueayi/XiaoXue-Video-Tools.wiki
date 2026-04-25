@@ -201,6 +201,18 @@ class TestMyFeature:
 
 `src/gui_config.py` 和 `src/ui/main_window.py` 均从 `src/_version.py` 导入版本号。
 
+### 构建变体
+
+| 变体 | 依赖文件 | FFmpeg | Shield 模块 | 说明 |
+|------|---------|--------|------------|------|
+| 标准版 | `requirements.txt` | 静态链接 | 无 | 兼容性最好，体积适中 |
+| 轻量版 (Lite) | `requirements.txt` | 动态链接 (shared) | 无 | 体积最小，需 DLL |
+| Shield 增强版 | `requirements-shield.txt` | 静态链接 | 有 | 含 AI 识别，体积最大 |
+
+### Release Notes 生成
+
+GitHub Release 说明从 `CHANGELOG.md` 自动提取对应版本的条目。CI 中使用 Python 脚本按 tag 版本号匹配 `## [x.y.z]` 段落，写入 Release body。
+
 ### 发布流程
 
 1. 更新 `CHANGELOG.md`
@@ -208,7 +220,7 @@ class TestMyFeature:
 3. 提交代码：`git add . && git commit -m "release: vX.Y.Z"`
 4. 创建 Git Tag：`git tag vX.Y.Z`
 5. 推送代码和 Tag：`git push origin main --tags`
-6. GitHub Actions 自动构建并发布（版本号从 tag 注入）
+6. GitHub Actions 自动构建三个变体 (标准版/轻量版/Shield) 并发布
 
 ### CHANGELOG 格式
 

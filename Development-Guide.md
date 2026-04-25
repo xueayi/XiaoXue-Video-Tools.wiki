@@ -125,7 +125,7 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 | `src/_version.py`        | 版本号 (从 git tag 自动读取或 CI 注入)     |
 | `src/gui_config.py`      | 窗口配置常量、图标路径                     |
 | `src/notify_config.py`   | 通知配置的加载、保存、发送                 |
-| `src/presets.py`         | 编码器、分辨率、格式等预设值               |
+| `src/presets.py`         | 编码器、质量预设、输出格式、轨道选项等预设值 |
 | `src/core.py`            | FFmpeg 命令构建和执行                      |
 | `src/post_transfer.py`   | 压制完成后文件的移动或复制                 |
 | `src/executors/`         | 各功能的执行逻辑                           |
@@ -339,6 +339,43 @@ def _on_mode_changed(self, mode):
     """仅在特定模式下启用关联输入框。"""
     self.custom_edit.setEnabled("自定义" in mode)
     self.output_dir_edit.setEnabled("原地" not in mode)
+```
+
+### 轨道自动检测 (ffprobe)
+
+```python
+import os
+from PyQt6.QtWidgets import QGroupBox, QVBoxLayout, QCheckBox, QLabel
+from ...media_probe import probe_detailed, LANGUAGE_NAMES
+
+# 在 Tab 的 __init__ 中:
+self._audio_checks = []
+self.input_edit.textChanged.connect(self._on_input_changed)
+
+def _on_input_changed(self):
+    path = self.input_edit.text().strip()
+    if not path or not os.path.isfile(path):
+        return
+    info = probe_detailed(path)
+    if not info or info.errors:
+        return
+    # 动态创建复选框
+    for stream in info.audio_streams:
+        label = f"#{stream.index}  {stream.codec_name}"
+        cb = QCheckBox(label)
+        cb.setChecked(True)
+        self._audio_layout.addWidget(cb)
+        self._audio_checks.append((cb, stream.index))
+
+# 在 build_args() 中:
+checked = [idx for cb, idx in self._audio_checks if cb.isChecked()]
+if len(checked) == len(self._audio_checks):
+    audio_key, audio_custom = "全部保留", ""
+elif not checked:
+    audio_key, audio_custom = "不保留音轨", ""
+else:
+    audio_key = "自定义选择 (填写编号)"
+    audio_custom = ",".join(str(i) for i in checked)
 ```
 
 ### 调用 FFmpeg
