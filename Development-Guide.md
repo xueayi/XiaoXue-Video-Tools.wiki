@@ -19,13 +19,13 @@
 ```
 ┌─────────────────────────────────────────────────┐
 │                   main.py                       │
-│              (程序入口 + 命令分发)               │
+│              (PyQt6 应用入口)                    │
 └─────────────────────┬───────────────────────────┘
                       │
     ┌─────────────────┼─────────────────┐
     ▼                 ▼                 ▼
 ┌──────────┐   ┌───────────┐   ┌──────────────┐
-│ gui_tabs │   │ executors │   │ notify_config│
+│ src/ui/  │   │ executors │   │ notify_config│
 │  (GUI)   │   │  (业务)   │   │   (配置)     │
 └────┬─────┘   └─────┬─────┘   └──────────────┘
      │               │
@@ -37,70 +37,98 @@
     └─────────────────┘
 ```
 
+GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证界面不卡顿。
+
 ---
 
 ## 目录结构
 
 ```
 小雪工具箱/
-├── main.py                  # 程序入口 (命令分发)
-├── requirements.txt         # Python 依赖
-├── requirements-shield.txt  # Shield 版额外依赖
-├── bin/                     # FFmpeg 和 AviSynth 依赖
+├── main.py                      # PyQt6 应用入口
+├── requirements.txt             # Python 依赖
+├── requirements-shield.txt      # Shield 版额外依赖
+├── PYQT_REFACTOR.md             # PyQt6 重构方案文档
+├── bin/                         # FFmpeg 和 AviSynth 依赖
 │   ├── ffmpeg.exe
 │   ├── ffprobe.exe
-│   ├── AviSynth.dll         # AviSynth 核心
-│   ├── LSMASHSource.dll     # 视频解码插件
-│   └── VSFilter.dll         # 字幕渲染插件
-├── src/                     # 核心模块
-│   ├── gui_config.py        # GUI 配置常量
-│   ├── gui_tabs.py          # GUI 标签页定义
-│   ├── notify_config.py     # 通知配置管理
-│   ├── presets.py           # 编码器/预设配置
-│   ├── core.py              # FFmpeg 命令构建
-│   ├── compat_encoder.py    # 兼容模式 (AviSynth)
-│   ├── encode_params.py     # 编码参数数据类
-│   ├── qc.py                # 素材质量检测
-│   ├── utils.py             # 工具函数
-│   ├── notify.py            # 通知发送模块
-│   ├── nsfw_detect.py       # 露骨图片识别 (Shield)
-│   ├── image_converter.py   # 图片格式转换
-│   ├── folder_creator.py    # 批量文件夹创建
-│   ├── batch_renamer.py     # 批量序列重命名
-│   ├── post_transfer.py     # 压制后文件分发模块
-│   ├── help_texts.py        # 使用说明文本
-│   └── executors/           # 执行器模块
-│       ├── video_executor.py    # 视频/音频执行
-│       ├── file_executor.py     # 文件转换执行
-│       ├── batch_executor.py    # 批量操作执行
-│       ├── qc_executor.py       # 质量检测执行
-│       ├── shield_executor.py   # Shield 功能执行
-│       └── misc_executor.py     # 杂项功能执行
-└── tests/                   # 测试用例
-    ├── conftest.py              # pytest fixtures
-    ├── test_encode_params.py    # 编码参数测试
-    ├── test_notify_config.py    # 通知配置测试
-    ├── test_video_executor.py   # 视频执行器测试
-    ├── test_file_executor.py    # 文件执行器测试
-    ├── test_qc_executor.py      # QC 执行器测试
-    ├── test_batch_renamer.py    # 批量重命名测试
-    └── test_post_transfer.py    # 文件分发模块测试
+│   ├── AviSynth.dll
+│   ├── LSMASHSource.dll
+│   └── VSFilter.dll
+├── src/                         # 核心模块
+│   ├── gui_config.py            # GUI 配置常量 (窗口尺寸/图标)
+│   ├── ui/                      # PyQt6 界面层
+│   │   ├── main_window.py       # 主窗口 (侧边栏 + 页面 + 日志)
+│   │   ├── sidebar.py           # 侧边栏导航组件
+│   │   ├── log_panel.py         # 日志输出面板 (ANSI 颜色)
+│   │   ├── task_runner.py       # QThread 异步任务执行器
+│   │   ├── base_tab.py          # Tab 页面基类
+│   │   ├── args_builder.py      # 参数构建 (Namespace 兼容)
+│   │   ├── theme.py             # QSS 样式表管理
+│   │   └── tabs/                # 各功能页面
+│   │       ├── encode_tab.py        # 视频压制
+│   │       ├── replace_audio_tab.py # 音频替换
+│   │       ├── remux_tab.py         # 封装转换
+│   │       ├── qc_tab.py            # 素材质量检测
+│   │       ├── extract_av_tab.py    # 音视频抽取
+│   │       ├── media_probe_tab.py   # 媒体元数据检测
+│   │       ├── image_convert_tab.py # 图片转换
+│   │       ├── folder_creator_tab.py# 文件夹创建
+│   │       ├── batch_rename_tab.py  # 批量重命名
+│   │       ├── shield_tab.py        # 露骨图片识别
+│   │       ├── notification_tab.py  # 通知设置
+│   │       └── help_tab.py          # 使用说明
+│   ├── notify_config.py         # 通知配置管理
+│   ├── presets.py               # 编码器/预设配置
+│   ├── core.py                  # FFmpeg 命令构建
+│   ├── compat_encoder.py        # 兼容模式 (AviSynth)
+│   ├── encode_params.py         # 编码参数数据类
+│   ├── qc.py                    # 素材质量检测
+│   ├── utils.py                 # 工具函数
+│   ├── notify.py                # 通知发送模块
+│   ├── nsfw_detect.py           # 露骨图片识别 (Shield)
+│   ├── image_converter.py       # 图片格式转换
+│   ├── folder_creator.py        # 批量文件夹创建
+│   ├── batch_renamer.py         # 批量序列重命名
+│   ├── post_transfer.py         # 压制后文件分发模块
+│   ├── help_texts.py            # 使用说明文本
+│   └── executors/               # 执行器模块
+│       ├── video_executor.py        # 视频/音频执行
+│       ├── file_executor.py         # 文件转换执行
+│       ├── batch_executor.py        # 批量操作执行
+│       ├── qc_executor.py           # 质量检测执行
+│       ├── shield_executor.py       # Shield 功能执行
+│       ├── probe_executor.py        # 媒体检测执行
+│       └── misc_executor.py         # 杂项功能执行
+└── tests/                       # 测试用例
+    ├── conftest.py
+    ├── test_encode_params.py
+    ├── test_notify_config.py
+    ├── test_video_executor.py
+    ├── test_file_executor.py
+    ├── test_qc_executor.py
+    ├── test_batch_renamer.py
+    └── test_post_transfer.py
 ```
 
 ---
 
 ## 模块职责
 
-| 模块                   | 职责                               |
-| ---------------------- | ---------------------------------- |
-| `main.py`              | 程序入口，命令分发，不包含业务逻辑 |
-| `src/gui_config.py`    | Gooey GUI 配置常量                 |
-| `src/gui_tabs.py`      | 各功能标签页的参数定义             |
-| `src/notify_config.py` | 通知配置的加载、保存、发送         |
-| `src/presets.py`       | 编码器、分辨率、格式等预设值       |
-| `src/core.py`          | FFmpeg 命令构建和执行              |
-| `src/post_transfer.py` | 压制完成后文件的移动或复制         |
-| `src/executors/`       | 各功能的执行逻辑                   |
+| 模块                     | 职责                                      |
+| ------------------------ | ----------------------------------------- |
+| `main.py`                | PyQt6 应用入口，启动 GUI                   |
+| `src/ui/main_window.py`  | 主窗口，集成侧边栏、页面堆叠、日志面板    |
+| `src/ui/tabs/`           | 各功能页面的表单定义                       |
+| `src/ui/task_runner.py`  | QThread 异步任务执行                       |
+| `src/ui/base_tab.py`     | Tab 页面基类，通用控件辅助方法             |
+| `src/_version.py`        | 版本号 (从 git tag 自动读取或 CI 注入)     |
+| `src/gui_config.py`      | 窗口配置常量、图标路径                     |
+| `src/notify_config.py`   | 通知配置的加载、保存、发送                 |
+| `src/presets.py`         | 编码器、分辨率、格式等预设值               |
+| `src/core.py`            | FFmpeg 命令构建和执行                      |
+| `src/post_transfer.py`   | 压制完成后文件的移动或复制                 |
+| `src/executors/`         | 各功能的执行逻辑                           |
 
 ---
 
@@ -111,7 +139,6 @@
 在 `src/presets.py` 中添加相关常量：
 
 ```python
-# 新功能预设示例
 MY_FEATURE_OPTIONS = {
     "选项A": "value_a",
     "选项B": "value_b",
@@ -131,15 +158,11 @@ def execute_my_feature(args):
     """执行我的新功能。"""
     print_task_header("我的新功能")
     
-    # 获取参数
     param1 = args.my_param1
     param2 = getattr(args, 'my_param2', '默认值')
     
-    # 执行逻辑
     print(f"参数1: {param1}")
     print(f"参数2: {param2}")
-    
-    # 返回结果
     print(f"{Fore.GREEN}✓ 任务完成{Style.RESET_ALL}")
 ```
 
@@ -156,50 +179,67 @@ __all__ = [
 ]
 ```
 
-### 步骤 4：创建 GUI 标签页
+### 步骤 4：创建 Tab 页面
 
-在 `src/gui_tabs.py` 中添加注册函数：
-
-```python
-def register_my_feature_tab(subs):
-    """注册我的新功能标签页。"""
-    parser = subs.add_parser(
-        "我的新功能",
-        help="功能描述"
-    )
-    
-    group = parser.add_argument_group("参数设置")
-    
-    group.add_argument(
-        "--my_param1",
-        metavar="参数1",
-        help="参数1的说明",
-        widget="TextField",
-    )
-    
-    group.add_argument(
-        "--my_param2",
-        metavar="参数2",
-        default="默认值",
-        choices=["选项1", "选项2"],
-        help="参数2的说明",
-        widget="Dropdown",
-    )
-```
-
-### 步骤 5：在 main.py 中集成
+在 `src/ui/tabs/` 下创建新文件：
 
 ```python
-# 导入
-from src.gui_tabs import register_my_feature_tab
-from src.executors import execute_my_feature
+# src/ui/tabs/my_feature_tab.py
+from ..base_tab import BaseTab
+from ..args_builder import ArgsNamespace
 
-# 在 main() 中注册标签页
-register_my_feature_tab(subs)
+class MyFeatureTab(BaseTab):
+    def __init__(self, parent=None):
+        super().__init__("我的新功能", parent)
 
-# 在 dispatch_command() 中添加处理
-auto_notify_tasks["我的新功能"] = execute_my_feature
+        io = self.add_group("参数设置")
+        self.param1_edit = self.add_text_input(
+            io, "参数1", "", "参数1的说明",
+        )
+        self.param2_combo = self.add_combo(
+            io, "参数2", ["选项1", "选项2"], "选项1",
+        )
+        self.add_stretch()
+
+    def build_args(self):
+        return ArgsNamespace(
+            command=self.command_name,
+            my_param1=self.param1_edit.text(),
+            my_param2=self.param2_combo.currentText(),
+        )
 ```
+
+**可用的控件辅助方法：**
+
+| 方法                   | 说明               | 返回值         |
+|------------------------|--------------------|----------------|
+| `add_file_chooser()`   | 单文件选择 (支持拖放) | `QLineEdit`    |
+| `add_file_saver()`     | 文件保存路径       | `QLineEdit`    |
+| `add_dir_chooser()`    | 目录选择 (支持拖放) | `QLineEdit`    |
+| `add_multi_file_chooser()` | 多文件选择 (支持拖放) | `QLineEdit` |
+| `add_combo()`          | 下拉选择框         | `QComboBox`    |
+| `add_checkbox()`       | 复选框             | `QCheckBox`    |
+| `add_spinbox()`        | 整数微调框         | `QSpinBox`     |
+| `add_text_input()`     | 单行文本输入       | `QLineEdit`    |
+| `add_text_area()`      | 多行文本输入       | `QPlainTextEdit`|
+| `add_hint()`           | 内联提示标签 (info/warning/tip) | `QLabel` |
+| `add_link()`           | 可点击超链接       | —              |
+
+### 步骤 5：注册 Tab 到主窗口
+
+在 `src/ui/tabs/__init__.py` 中导出：
+
+```python
+from .my_feature_tab import MyFeatureTab
+```
+
+在 `src/ui/main_window.py` 的 `tab_defs` 列表中添加：
+
+```python
+("我的新功能", MyFeatureTab(), execute_my_feature),
+```
+
+如需自动通知，在 `_AUTO_NOTIFY_COMMANDS` 集合中添加命令名。
 
 ### 步骤 6：编写测试
 
@@ -212,66 +252,93 @@ from src.executors.my_feature_executor import execute_my_feature
 
 class TestExecuteMyFeature:
     def test_basic_execution(self):
-        # 测试基本执行流程
         pass
 ```
 
 ### 步骤 7：更新文档
 
 - 更新wiki中的开发指南结构目录。
-
 - 更新wiki中的功能说明。
-
 - 更新CHANGELOG.md。
-
 - 更新help_texts.py。
 
 ---
 
 ## 代码示例
 
-### 使用 Gooey 控件
+### 使用 PyQt6 控件辅助方法
 
 ```python
-# 文件选择器
-group.add_argument(
-    "--input",
-    metavar="输入文件",
-    widget="FileChooser",
-    gooey_options={"wildcard": "视频文件|*.mp4;*.mkv"},
+# 单文件选择器 (支持拖放)
+self.input_edit = self.add_file_chooser(
+    layout, "输入文件",
+    "视频文件 (*.mp4 *.mkv);;所有文件 (*.*)",
+    "选择要处理的视频文件",
 )
 
-# 多文件选择器
-group.add_argument(
-    "--inputs",
-    metavar="输入文件",
-    widget="MultiFileChooser",
-    nargs="+",
+# 多文件选择器 (支持拖放)
+self.files_edit = self.add_multi_file_chooser(
+    layout, "输入文件",
+    "视频文件 (*.mp4 *.mkv);;所有文件 (*.*)",
 )
 
 # 目录选择器
-group.add_argument(
-    "--output_dir",
-    metavar="输出目录",
-    widget="DirChooser",
+self.output_dir = self.add_dir_chooser(
+    layout, "输出目录",
 )
 
 # 下拉菜单
-group.add_argument(
-    "--preset",
-    metavar="预设",
-    choices=list(MY_PRESETS.keys()),
-    default="默认选项",
-    widget="Dropdown",
+self.preset_combo = self.add_combo(
+    layout, "预设",
+    list(MY_PRESETS.keys()), "默认选项",
 )
 
-# 勾选框
-group.add_argument(
-    "--enable_feature",
-    metavar="启用功能",
-    action="store_true",
-    widget="BlockCheckbox",
+# 复选框
+self.enable_cb = self.add_checkbox(
+    layout, "启用功能", False,
 )
+
+# 整数输入
+self.quality_spin = self.add_spinbox(
+    layout, "质量值", 0, 51, 18,
+)
+```
+
+### 内联提示
+
+```python
+# 三种样式: "info"(蓝), "warning"(橙), "tip"(绿)
+self.add_hint(layout, "这是一条信息提示", "info")
+self.add_hint(layout, "⚠ 注意事项", "warning")
+self.add_hint(layout, "小技巧: ...", "tip")
+```
+
+### 控件联动 (动态 UI)
+
+```python
+# 在 Tab 的 __init__ 末尾连接信号
+self.preset_combo.currentTextChanged.connect(self._on_preset_changed)
+self.mode_combo.currentTextChanged.connect(self._on_mode_changed)
+
+# 初始化时触发一次，设置正确的初始状态
+self._on_preset_changed(self.preset_combo.currentText())
+self._on_mode_changed(self.mode_combo.currentText())
+
+def _on_preset_changed(self, name):
+    """选择非自定义预设时禁用手动参数编辑。"""
+    is_custom = "自定义" in name
+    self.quality_spin.setEnabled(is_custom)
+    self.speed_combo.setEnabled(is_custom)
+    if not is_custom:
+        preset = MY_PRESETS.get(name)
+        if preset:
+            self.quality_spin.setValue(preset["quality"])
+            self.speed_combo.setCurrentText(preset["speed"])
+
+def _on_mode_changed(self, mode):
+    """仅在特定模式下启用关联输入框。"""
+    self.custom_edit.setEnabled("自定义" in mode)
+    self.output_dir_edit.setEnabled("原地" not in mode)
 ```
 
 ### 调用 FFmpeg
@@ -297,3 +364,4 @@ return_code = run_ffmpeg_command(cmd)
 - [维护规范](Maintenance-Guide)
 - [视频压制功能](Features-Video-Encode)
 - [常见问题](FAQ)
+- [PyQt6 重构方案](PYQT_REFACTOR.md)

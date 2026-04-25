@@ -72,7 +72,12 @@ def my_function(param1: str, param2: int = 0) -> bool:
 
 - 执行器函数：`execute_<功能名>`
 - 执行器文件：`<功能域>_executor.py`
-- GUI 注册函数：`register_<功能名>_tab`
+
+### GUI 命名 (PyQt6)
+
+- Tab 页面类：`<功能名>Tab` (如 `EncodeTab`、`RemuxTab`)
+- Tab 页面文件：`<功能名>_tab.py` (位于 `src/ui/tabs/`)
+- 基础组件文件：位于 `src/ui/` 目录
 
 ---
 
@@ -186,13 +191,24 @@ class TestMyFeature:
 - **次版本**：向下兼容的功能新增
 - **修订号**：向下兼容的问题修复
 
+### 版本号管理
+
+版本号定义在 `src/_version.py`，**无需手动修改**：
+
+- **开发时**：自动从 `git describe --tags` 读取最近的 tag
+- **CI 构建时**：GitHub Actions 从 tag 名称注入版本号（替换 `__version__` 行）
+- **兜底值**：`_FALLBACK = "x.x.x-dev"`，仅在无 git 环境时生效
+
+`src/gui_config.py` 和 `src/ui/main_window.py` 均从 `src/_version.py` 导入版本号。
+
 ### 发布流程
 
 1. 更新 `CHANGELOG.md`
-2. 更新 `src/gui_config.py` 中的版本号
-3. 创建 Git Tag：`git tag v1.x.x`
-4. 推送 Tag：`git push origin v1.x.x`
-5. GitHub Actions 自动构建并发布
+2. 更新 `src/_version.py` 中的 `_FALLBACK` 版本号（可选，仅影响开发环境无 tag 时的显示）
+3. 提交代码：`git add . && git commit -m "release: vX.Y.Z"`
+4. 创建 Git Tag：`git tag vX.Y.Z`
+5. 推送代码和 Tag：`git push origin main --tags`
+6. GitHub Actions 自动构建并发布（版本号从 tag 注入）
 
 ### CHANGELOG 格式
 
