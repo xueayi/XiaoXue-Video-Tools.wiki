@@ -58,13 +58,16 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 ├── src/                         # 核心模块
 │   ├── gui_config.py            # GUI 配置常量 (窗口尺寸/图标)
 │   ├── ui/                      # PyQt6 界面层
-│   │   ├── main_window.py       # 主窗口 (侧边栏 + 页面 + 日志)
-│   │   ├── sidebar.py           # 侧边栏导航组件
-│   │   ├── log_panel.py         # 日志输出面板 (ANSI 颜色)
+│   │   ├── main_window.py       # 主窗口 (侧边栏 + 页面 + 仪表盘 + 日志)
+│   │   ├── sidebar.py           # 侧边栏导航 (药丸形指示器动画)
+│   │   ├── log_panel.py         # 日志面板 (深色终端 + 平滑滚动)
 │   │   ├── task_runner.py       # QThread 异步任务执行器
+│   │   ├── animations.py        # 可复用动画 (页面滑动/按钮脉冲/淡入)
+│   │   ├── ffmpeg_progress.py   # FFmpeg 输出进度解析器
+│   │   ├── progress_dashboard.py# 进度仪表盘 (指标卡片 + 进度条)
 │   │   ├── base_tab.py          # Tab 页面基类
 │   │   ├── args_builder.py      # 参数构建 (Namespace 兼容)
-│   │   ├── theme.py             # QSS 样式表管理
+│   │   ├── theme.py             # QSS 样式表 (Fluent Design 风格)
 │   │   └── tabs/                # 各功能页面
 │   │       ├── encode_tab.py        # 视频压制
 │   │       ├── replace_audio_tab.py # 音频替换
@@ -115,20 +118,26 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 
 ## 模块职责
 
-| 模块                     | 职责                                      |
-| ------------------------ | ----------------------------------------- |
-| `main.py`                | PyQt6 应用入口，启动 GUI                   |
-| `src/ui/main_window.py`  | 主窗口，集成侧边栏、页面堆叠、日志面板    |
-| `src/ui/tabs/`           | 各功能页面的表单定义                       |
-| `src/ui/task_runner.py`  | QThread 异步任务执行                       |
-| `src/ui/base_tab.py`     | Tab 页面基类，通用控件辅助方法             |
-| `src/_version.py`        | 版本号 (从 git tag 自动读取或 CI 注入)     |
-| `src/gui_config.py`      | 窗口配置常量、图标路径                     |
-| `src/notify_config.py`   | 通知配置的加载、保存、发送                 |
-| `src/presets.py`         | 编码器、质量预设、输出格式、轨道选项等预设值 |
-| `src/core.py`            | FFmpeg 命令构建和执行                      |
-| `src/post_transfer.py`   | 压制完成后文件的移动或复制                 |
-| `src/executors/`         | 各功能的执行逻辑                           |
+| 模块                            | 职责                                      |
+| ------------------------------- | ----------------------------------------- |
+| `main.py`                       | PyQt6 应用入口，启动 GUI                   |
+| `src/ui/main_window.py`         | 主窗口，集成侧边栏、页面堆叠、仪表盘、日志 |
+| `src/ui/tabs/`                  | 各功能页面的表单定义                       |
+| `src/ui/task_runner.py`         | QThread 异步任务执行                       |
+| `src/ui/animations.py`          | 可复用动画 (页面滑动、按钮脉冲、淡入等)    |
+| `src/ui/ffmpeg_progress.py`     | FFmpeg stderr 实时进度解析                 |
+| `src/ui/progress_dashboard.py`  | 进度仪表盘 (指标卡片 + 进度条)             |
+| `src/ui/sidebar.py`             | 侧边栏导航 (药丸形指示器 + 滑动动画)       |
+| `src/ui/log_panel.py`           | 日志面板 (深色终端风格 + 平滑滚动)          |
+| `src/ui/base_tab.py`            | Tab 页面基类，通用控件辅助方法             |
+| `src/ui/theme.py`               | QSS 样式表 (Fluent Design 风格)            |
+| `src/_version.py`               | 版本号 (从 git tag 自动读取或 CI 注入)     |
+| `src/gui_config.py`             | 窗口配置常量、图标路径                     |
+| `src/notify_config.py`          | 通知配置的加载、保存、发送                 |
+| `src/presets.py`                | 编码器、质量预设、输出格式、轨道选项等预设值 |
+| `src/core.py`                   | FFmpeg 命令构建和执行                      |
+| `src/post_transfer.py`          | 压制完成后文件的移动或复制                 |
+| `src/executors/`                | 各功能的执行逻辑                           |
 
 ---
 
