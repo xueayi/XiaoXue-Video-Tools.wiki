@@ -419,6 +419,35 @@ return_code = run_ffmpeg_command(cmd)
 
 ---
 
+## 当前进度与后续路线
+
+### 已完成（2.3.0 开发线）
+
+- **数据安全**：图片转换/封装转换的源文件删除门控（仅成功且输出真实存在才删）、输出冲突保护。
+- **任务内核**：`TaskResult` 四态（成功/失败/部分完成/已取消）、`ProcessRunner` 协作式取消（停止后无残留进程）、FFmpeg 结构化进度（`-progress pipe:1` + percent/ETA）、8 类用户可读错误分类。
+- **能力模型**：FFmpeg 能力探测（编码器/滤镜/硬件加速）、编码器能力与真实硬件码率控制（硬件不再伪装 2-Pass）、容器兼容矩阵与执行前预检。
+- **平台抽象**：`PlatformPaths`（便携模式 + 用户目录链式回退）、`PlatformCapabilities`、更新后端拆分（Windows 自更新 / macOS check-only）。
+- **工程**：Python 3.12、PR 测试门禁（`.github/workflows/test.yml`）、依赖拆分（`requirements-dev.txt`）、`pyproject.toml`。
+- **界面**：分组平铺导航 + 首页/设置页、视频压制页新 IA（输入媒体 → 常用设置 → 输出方案 → 高级设置 → 执行摘要）、任务卡/可折叠日志/错误卡、滚轮与滚动条交互修复。
+
+### 工程约定（改代码前必读）
+
+1. executor 只返回 `TaskResult`（四态可信），FFmpeg 非零退出一律算失败。
+2. FFmpeg 调用一律走 `core.run_ffmpeg_streaming`（可取消 + stderr 归集 + 进度分流）。
+3. 页面/Tab 内不写 `sys.platform`，平台差异统一用 `platform_capabilities()`。
+4. 不向 `resource_dir` 写文件；用户数据走 `PlatformPaths` 的 config/data/cache/log。
+5. 下拉框用 `WheelGuardComboBox`、数值框用 `WheelGuardSpinBox`（`base_tab.add_combo/add_spinbox` 已默认）。
+6. 新页面注册在 `main_window._tab_defs()`；执行型页面实现 `is_executable()`。
+7. 测试一律离屏：`$env:QT_QPA_PLATFORM='offscreen'; python -m pytest -q`。
+
+### 后续路线
+
+- **发版 2.3.0**：更新 CHANGELOG 后打 tag，CI 构建单一标准版并发布。
+- **macOS Alpha（需 Apple Silicon 实机或 CI）**：打包 spec 与资源分离、VideoToolbox 预设、AviSynth 兼容模式隐藏、更新 check-only 真机验证。
+- **可选增强**：容器矩阵扩展（AVI/MXF/M2TS）、任务日志通道迁移（去掉全局 stdout 重定向）、旧进度组件清理。
+
+---
+
 ## 相关文档
 
 - [维护规范](Maintenance-Guide)
