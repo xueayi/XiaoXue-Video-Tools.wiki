@@ -134,15 +134,20 @@ feat: 添加批量重命名功能
 ### 运行测试
 
 ```powershell
-# 运行所有测试
-python -m pytest tests/ -v
+# 安装测试依赖
+pip install -r requirements-dev.txt
+
+# 运行全量测试 (与 CI 一致)
+$env:QT_QPA_PLATFORM='offscreen'; python -m pytest -q
 
 # 运行特定测试文件
-python -m pytest tests/test_notify_config.py -v
+python -m pytest tests/test_p0_data_safety.py -v
 
 # 运行带覆盖率报告
 python -m pytest tests/ --cov=src --cov-report=html
 ```
+
+CI 门禁：`.github/workflows/test.yml` 在 `main` 的 push / PR 上以 Python 3.12 + 离屏模式运行全量测试；打包 workflow 使用 Python 3.12，并固定 FFmpeg 快照版本 + SHA256 校验。依赖分为 `requirements.txt`（运行时）与 `requirements-dev.txt`（开发/测试），请勿把测试依赖写回运行时依赖。
 
 ### 测试示例
 
@@ -217,6 +222,8 @@ GitHub Release 说明从 `CHANGELOG.md` 自动提取对应版本的条目。CI �
 4. 创建 Git Tag：`git tag vX.Y.Z`
 5. 推送代码和 Tag：`git push origin main --tags`
 6. GitHub Actions 自动构建发布包并发布 Release (单一标准版)
+
+> 更新器说明（2.3.0 起）：更新暂存目录迁移到缓存目录（`PlatformPaths.cache_dir/update`），不再写入安装目录的 `_update`；待应用更新判定与启动恢复以缓存暂存区为准，旧布局残留会在无待应用更新时被清理。macOS 首版为 check-only（仅提示新版本并打开 Release 页面，不下载不替换）。
 
 ### CHANGELOG 格式
 

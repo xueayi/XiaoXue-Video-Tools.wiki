@@ -40,12 +40,18 @@
     ```
 5.  **安装依赖**:
     ```bash
-    pip install -r requirements.txt
+    pip install -r requirements.txt            # 运行时依赖
+    pip install -r requirements-dev.txt        # 开发/测试依赖 (含 pytest)
     ```
 6.  **启动程序**:
     ```bash
     python main.py
     ```
+7.  **运行测试 (可选)**:
+    ```powershell
+    $env:QT_QPA_PLATFORM='offscreen'; python -m pytest -q
+    ```
+   CI 已通过 `.github/workflows/test.yml` 在 `main` 的 push / PR 上自动执行同一命令。
 
 ## 4. 常见启动问题
 

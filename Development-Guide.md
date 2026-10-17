@@ -45,7 +45,9 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 ```
 小雪工具箱/
 ├── main.py                      # PyQt6 应用入口
-├── requirements.txt             # Python 依赖
+├── requirements.txt             # 运行时依赖
+├── requirements-dev.txt         # 开发/测试依赖 (pytest 等)
+├── pyproject.toml               # 项目元数据 (requires-python>=3.12)
 ├── PYQT_REFACTOR.md             # PyQt6 重构方案文档
 ├── bin/                         # FFmpeg 和 AviSynth 依赖
 │   ├── ffmpeg.exe
@@ -55,7 +57,11 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 │   └── VSFilter.dll
 ├── src/                         # 核心模块
 │   ├── gui_config.py            # GUI 配置常量 (窗口尺寸/图标)
+│   ├── platform/                # 平台抽象: PlatformPaths / PlatformCapabilities / no_window
+│   ├── capabilities/            # FFmpeg 能力探测 / 编码器能力 / 容器兼容矩阵
+│   ├── update/                  # 更新后端 (backend/checker/version/windows/macos)
 │   ├── ui/                      # PyQt6 界面层
+│   │   ├── widgets.py           # 通用控件 (WheelGuardComboBox: 滚轮守卫 + 自绘三角箭头)
 │   │   ├── main_window.py       # 主窗口 (侧边栏 + 页面 + 仪表盘 + 日志)
 │   │   ├── sidebar.py           # 侧边栏导航 (药丸形指示器动画)
 │   │   ├── log_panel.py         # 日志面板 (深色终端 + 平滑滚动)
@@ -81,8 +87,7 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 │   │       ├── media_probe_tab.py   # 媒体元数据检测
 │   │       ├── image_convert_tab.py # 图片转换
 │   │       ├── folder_creator_tab.py# 文件夹创建
-│   │       ├── batch_rename_tab.py  # 批量重命名
-│   │       └── help_tab.py          # 使用说明
+│   │       └── batch_rename_tab.py  # 批量重命名
 │   ├── presets.py               # 编码器/预设配置
 │   ├── core.py                  # FFmpeg 命令构建
 │   ├── compat_encoder.py        # 兼容模式 (AviSynth)
@@ -93,14 +98,12 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 │   ├── folder_creator.py        # 批量文件夹创建
 │   ├── batch_renamer.py         # 批量序列重命名
 │   ├── post_transfer.py         # 压制后文件分发模块
-│   ├── help_texts.py            # 使用说明文本
 │   └── executors/               # 执行器模块
 │       ├── video_executor.py        # 视频/音频执行
 │       ├── file_executor.py         # 文件转换执行
 │       ├── batch_executor.py        # 批量操作执行
 │       ├── qc_executor.py           # 质量检测执行
-│       ├── probe_executor.py        # 媒体检测执行
-│       └── misc_executor.py         # 杂项功能执行
+│       └── probe_executor.py        # 媒体检测执行
 └── tests/                       # 测试用例
     ├── conftest.py
     ├── test_encode_params.py
@@ -110,7 +113,13 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
     ├── test_command_snapshot.py
     ├── test_qc_executor.py
     ├── test_batch_renamer.py
-    └── test_post_transfer.py
+    ├── test_post_transfer.py
+    ├── capabilities/            # 能力探测/编码器/容器矩阵
+    ├── platform/                # 平台路径/能力/进程参数
+    ├── process/                 # ProcessRunner / 进度解析 / 取消
+    ├── task/                    # TaskResult / TaskReport / TaskContext
+    ├── ui/                      # 界面与组件测试
+    └── update/                  # 更新后端测试
 ```
 
 ---
@@ -122,6 +131,10 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 | `main.py`                       | PyQt6 应用入口，启动 GUI                   |
 | `src/ui/main_window.py`         | 主窗口，集成侧边栏、页面堆叠、任务卡执行区、折叠日志 |
 | `src/ui/task_card.py`           | 任务卡/任务区组件 (状态、进度、取消)       |
+| `src/ui/widgets.py`             | 通用控件 (滚轮守卫下拉框 + 自绘三角箭头)   |
+| `src/platform/`                 | 平台路径/能力/进程参数抽象                 |
+| `src/capabilities/`             | FFmpeg/编码器/容器能力探测与预检           |
+| `src/update/`                   | 更新后端 (Windows 自更新 / macOS check-only)|
 | `src/ui/error_card.py`          | 失败错误卡与错误分类                       |
 | `src/ui/collapsible_log.py`     | 可折叠日志容器                             |
 | `src/ui/tabs/`                  | 各功能页面的表单定义                       |
