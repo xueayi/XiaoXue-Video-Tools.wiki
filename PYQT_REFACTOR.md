@@ -1,5 +1,7 @@
 # PyQt6 图形界面重构方案
 
+> 注：本文是 PyQt6 重构时期的设计存档。通知与 Shield（露骨图片识别）功能已在 2.3.0 移除，文中出现的 `notify` / `nsfw` / `shield` 等模块名仅作历史参考。
+
 ## 1. 背景与动机
 
 小雪工具箱原先使用 [Gooey](https://github.com/chriskiehl/Gooey) 框架构建 GUI。Gooey 基于 wxPython，通过装饰 argparse 自动生成界面，开发效率高但定制能力有限：

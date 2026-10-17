@@ -25,16 +25,15 @@
     ┌─────────────────┼─────────────────┐
     ▼                 ▼                 ▼
 ┌──────────┐   ┌───────────┐   ┌──────────────┐
-│ src/ui/  │   │ executors │   │ notify_config│
-│  (GUI)   │   │  (业务)   │   │   (配置)     │
-└────┬─────┘   └─────┬─────┘   └──────────────┘
-     │               │
-     └───────┬───────┘
-             ▼
-    ┌─────────────────┐
-    │  core / presets │
-    │    (核心功能)    │
-    └─────────────────┘
+│ src/ui/  │   │ executors │   │  core/presets│
+│  (GUI)   │   │  (业务)   │   │  (命令/参数) │
+└──────────┘   └─────┬─────┘   └──────┬───────┘
+                     │                │
+                     └───────┬────────┘
+                             ▼
+                    ┌─────────────────┐
+                    │ FFmpeg / ffprobe │
+                    └─────────────────┘
 ```
 
 GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证界面不卡顿。
@@ -47,7 +46,6 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 小雪工具箱/
 ├── main.py                      # PyQt6 应用入口
 ├── requirements.txt             # Python 依赖
-├── requirements-shield.txt      # Shield 版额外依赖
 ├── PYQT_REFACTOR.md             # PyQt6 重构方案文档
 ├── bin/                         # FFmpeg 和 AviSynth 依赖
 │   ├── ffmpeg.exe
@@ -64,10 +62,16 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 │   │   ├── task_runner.py       # QThread 异步任务执行器
 │   │   ├── animations.py        # 可复用动画 (页面滑动/按钮脉冲/淡入)
 │   │   ├── ffmpeg_progress.py   # FFmpeg 输出进度解析器
-│   │   ├── progress_dashboard.py# 进度仪表盘 (指标卡片 + 进度条)
+│   │   ├── progress_dashboard.py# 旧进度仪表盘 (主窗口已改用 TaskArea)
 │   │   ├── base_tab.py          # Tab 页面基类
 │   │   ├── args_builder.py      # 参数构建 (Namespace 兼容)
 │   │   ├── theme.py             # QSS 样式表 (Fluent Design 风格)
+│   │   ├── task_state.py        # 任务视图状态 (TaskStatus/TaskViewState)
+│   │   ├── task_card.py         # 任务卡/任务区组件
+│   │   ├── error_card.py        # 失败错误卡与错误分类
+│   │   ├── collapsible_log.py   # 可折叠日志容器
+│   │   ├── home_page.py         # 首页
+│   │   ├── settings_page.py     # 设置页
 │   │   └── tabs/                # 各功能页面
 │   │       ├── encode_tab.py        # 视频压制
 │   │       ├── replace_audio_tab.py # 音频替换
@@ -78,18 +82,13 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 │   │       ├── image_convert_tab.py # 图片转换
 │   │       ├── folder_creator_tab.py# 文件夹创建
 │   │       ├── batch_rename_tab.py  # 批量重命名
-│   │       ├── shield_tab.py        # 露骨图片识别
-│   │       ├── notification_tab.py  # 通知设置
 │   │       └── help_tab.py          # 使用说明
-│   ├── notify_config.py         # 通知配置管理
 │   ├── presets.py               # 编码器/预设配置
 │   ├── core.py                  # FFmpeg 命令构建
 │   ├── compat_encoder.py        # 兼容模式 (AviSynth)
 │   ├── encode_params.py         # 编码参数数据类
 │   ├── qc.py                    # 素材质量检测
 │   ├── utils.py                 # 工具函数
-│   ├── notify.py                # 通知发送模块
-│   ├── nsfw_detect.py           # 露骨图片识别 (Shield)
 │   ├── image_converter.py       # 图片格式转换
 │   ├── folder_creator.py        # 批量文件夹创建
 │   ├── batch_renamer.py         # 批量序列重命名
@@ -100,15 +99,15 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 │       ├── file_executor.py         # 文件转换执行
 │       ├── batch_executor.py        # 批量操作执行
 │       ├── qc_executor.py           # 质量检测执行
-│       ├── shield_executor.py       # Shield 功能执行
 │       ├── probe_executor.py        # 媒体检测执行
 │       └── misc_executor.py         # 杂项功能执行
 └── tests/                       # 测试用例
     ├── conftest.py
     ├── test_encode_params.py
-    ├── test_notify_config.py
     ├── test_video_executor.py
     ├── test_file_executor.py
+    ├── test_p0_data_safety.py
+    ├── test_command_snapshot.py
     ├── test_qc_executor.py
     ├── test_batch_renamer.py
     └── test_post_transfer.py
@@ -121,19 +120,21 @@ GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证
 | 模块                            | 职责                                      |
 | ------------------------------- | ----------------------------------------- |
 | `main.py`                       | PyQt6 应用入口，启动 GUI                   |
-| `src/ui/main_window.py`         | 主窗口，集成侧边栏、页面堆叠、仪表盘、日志 |
+| `src/ui/main_window.py`         | 主窗口，集成侧边栏、页面堆叠、任务卡执行区、折叠日志 |
+| `src/ui/task_card.py`           | 任务卡/任务区组件 (状态、进度、取消)       |
+| `src/ui/error_card.py`          | 失败错误卡与错误分类                       |
+| `src/ui/collapsible_log.py`     | 可折叠日志容器                             |
 | `src/ui/tabs/`                  | 各功能页面的表单定义                       |
 | `src/ui/task_runner.py`         | QThread 异步任务执行                       |
 | `src/ui/animations.py`          | 可复用动画 (页面滑动、按钮脉冲、淡入等)    |
 | `src/ui/ffmpeg_progress.py`     | FFmpeg stderr 实时进度解析                 |
-| `src/ui/progress_dashboard.py`  | 进度仪表盘 (指标卡片 + 进度条)             |
+| `src/ui/progress_dashboard.py`  | 旧进度仪表盘 (主窗口已改用 TaskArea)        |
 | `src/ui/sidebar.py`             | 侧边栏导航 (药丸形指示器 + 滑动动画)       |
 | `src/ui/log_panel.py`           | 日志面板 (深色终端风格 + 平滑滚动)          |
 | `src/ui/base_tab.py`            | Tab 页面基类，通用控件辅助方法             |
 | `src/ui/theme.py`               | QSS 样式表 (Fluent Design 风格)            |
 | `src/_version.py`               | 版本号 (从 git tag 自动读取或 CI 注入)     |
 | `src/gui_config.py`             | 窗口配置常量、图标路径                     |
-| `src/notify_config.py`          | 通知配置的加载、保存、发送                 |
 | `src/presets.py`                | 编码器、质量预设、输出格式、轨道选项等预设值 |
 | `src/core.py`                   | FFmpeg 命令构建和执行                      |
 | `src/post_transfer.py`          | 压制完成后文件的移动或复制                 |
@@ -248,7 +249,7 @@ from .my_feature_tab import MyFeatureTab
 ("我的新功能", MyFeatureTab(), execute_my_feature),
 ```
 
-如需自动通知，在 `_AUTO_NOTIFY_COMMANDS` 集合中添加命令名。
+新增/调整导航分组时，同步更新 `_tab_defs` 与对应 UI 测试。
 
 ### 步骤 6：编写测试
 
