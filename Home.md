@@ -22,6 +22,7 @@
 
 *   **[安装指南 (Installation)](Installation)**: 如何下载、配置环境及运行。
 *   **[视频压制指南 (Video Encode)](Features-Video-Encode)**: 详解压制参数、音轨/字幕流选择、兼容模式及 2-Pass 编码。
+*   **[片段截取与原片预览 (Clip Editing)](Features-Clip-Editing)**: 多片段拼接、手输时间、I/O 打点、原片预览与诊断参数。
 *   **[音视频抽取与替换 (AV Tools)](Features-Audio-Video-Tools)**: 音轨替换与音视频抽取功能说明。
 *   **[封装与图片 (Remux & Image)](Features-Remux-Image)**: 格式转换、流选择、自定义格式等功能。
 *   **[媒体元数据检测 (Media Probe)](Features-Media-Probe)**: 使用 ffprobe 查看媒体文件的完整流信息，辅助音轨/字幕精确选择。
