@@ -2,7 +2,7 @@
 
 **小雪工具箱** 是一个基于 FFmpeg 和 PyQt6 构建的轻量级视频处理工具，专为视频创作者设计。它提供了 Fluent Design 风格的现代化图形界面，无需记忆复杂的命令行参数，即可轻松完成视频压制、音频处理、封装转换等任务。
 
-当前双平台预发布：[v2.3.0-alpha.2](https://github.com/xueayi/XiaoXue-Video-Tools/releases/tag/v2.3.0-alpha.2)，提供Windows x64及macOS Apple Silicon安装包，均内置FFmpeg/ffprobe。新增当前视频的多片段截取拼接、原片预览和I/O打点；[查看更新日志](https://github.com/xueayi/XiaoXue-Video-Tools/blob/v2.3.0-alpha.2/CHANGELOG.md)。
+当前双平台预发布：[v2.3.0-alpha.3](https://github.com/xueayi/XiaoXue-Video-Tools/releases/tag/v2.3.0-alpha.3)，提供Windows x64及macOS Apple Silicon安装包，均内置FFmpeg/ffprobe。新增当前视频的多片段截取拼接、原片预览和I/O打点；[查看更新日志](https://github.com/xueayi/XiaoXue-Video-Tools/blob/v2.3.0-alpha.3/CHANGELOG.md)。
 
 ## 主要功能
 

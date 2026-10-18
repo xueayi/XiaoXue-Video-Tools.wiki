@@ -223,7 +223,7 @@ GitHub Release 说明从 `CHANGELOG.md` 自动提取对应版本的条目。CI �
 5. 推送已验证的发布分支与指定Tag（只推送本次发布的标签）。
 6. 正式版本由`build.yml`处理；`v*-alpha*`、`v*-beta*`、`v*-rc*`触发`Build Pre-release`。
 
-### 双平台预发布（2.3.0-alpha.2起）
+### 双平台预发布（2.3.0-alpha.3起）
 
 - 同一标签构建Windows x64和macOS arm64，两边执行全量测试、真实媒体测试、冻结包原片预览与启动检查；全部成功后统一创建一个Pre-release。
 - 两个平台包分别为`XiaoXueToolbox_v版本_Windows_x64.zip`与`XiaoXueToolbox_v版本_macOS_arm64.zip`，均内置固定来源并校验SHA256的FFmpeg/ffprobe。
