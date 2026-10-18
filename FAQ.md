@@ -1,11 +1,7 @@
 # 常见问题 (FAQ)
 
 ## Q1: 打开软件提示 "FFmpeg not found"？
-**A**: 这是最常见的问题。本工具不自带 FFmpeg（为了减小体积），您需要：
-1.  下载 FFmpeg (解压版)。
-2.  将 `bin` 文件夹的路径添加到 Windows 系统环境变量 `Path` 中。
-3.  重启电脑或工具。
-详见 [安装指南](Installation.md)。
+**A**: Windows与Mac发布包均内置FFmpeg/ffprobe。请完整解压，不要单独移动exe或删除`_internal`/应用包内文件。源码运行则需要在`bin/`、环境变量、配置或PATH中提供对应平台的FFmpeg和ffprobe，详见[安装指南](Installation)。
 
 ## Q2: 压制视频时速度很慢？
 **A**:
@@ -21,11 +17,17 @@
 *   请将 `小雪工具箱.exe` 添加到信任白名单。
 *   或者您可以下载源码自己运行。
 
-## Q5: 为什么不支持 macOS？
-**A**: 由于 GUI 框架 (Gooey/wxPython) 和部分底层路径逻辑通过 Windows API 优化，目前仅稳定支持 Windows 10/11。macOS 用户建议直接使用 Python 源码运行，但部分功能（如资源管理器调用）可能受限。
+## Q5: macOS如何安装，有哪些差异？
+**A**: [v2.3.0-alpha.2](https://github.com/xueayi/XiaoXue-Video-Tools/releases/tag/v2.3.0-alpha.2)提供macOS 13+ Apple Silicon原生`.app`，解压后拖入“应用程序”，无需Homebrew。支持Apple VideoToolbox与CPU编码，字幕使用libass；AviSynth仅Windows可用，Mac更新暂为检查版本并打开下载页。Mac包尚未Developer ID公证，最低系统实机及Intel版尚未验收/提供。
 
 ## Q6: 遇到 "Permission denied" 错误？
 **A**:
 *   请不要将工具放在 C 盘 Program Files 等受限目录。
 *   确保没有其他播放器正在占用您要处理的视频文件。
 *   尝试以管理员身份运行工具。
+
+## Q7: 为什么截取片段后音频不再直接复制？
+**A**: 精确裁切和拼接使用音频滤镜，需要重新编码。片段模式将“复制”策略改为AAC，并在摘要明确显示；所选多音轨分别处理。整段模式保留原复制策略。
+
+## Q8: 预览里看不到字幕，或者片段模式不能保留软字幕？
+**A**: 预览用于观察原片和I/O打点，不模拟导出字幕、缩放或压缩效果。外挂硬字幕会按原素材时间烧录并随片段走；内封软字幕需要重新编排时间轴，首版片段模式暂不支持，执行时会明确拒绝。需要保留软字幕可关闭片段模式。

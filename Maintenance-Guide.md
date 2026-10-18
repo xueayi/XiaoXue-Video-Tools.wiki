@@ -220,8 +220,16 @@ GitHub Release 说明从 `CHANGELOG.md` 自动提取对应版本的条目。CI �
 2. 更新 `src/_version.py` 中的 `_FALLBACK` 版本号（可选，仅影响开发环境无 tag 时的显示）
 3. 提交代码：`git add . && git commit -m "release: vX.Y.Z"`
 4. 创建 Git Tag：`git tag vX.Y.Z`
-5. 推送代码和 Tag：`git push origin main --tags`
-6. GitHub Actions 自动构建发布包并发布 Release (单一标准版)
+5. 推送已验证的发布分支与指定Tag（只推送本次发布的标签）。
+6. 正式版本由`build.yml`处理；`v*-alpha*`、`v*-beta*`、`v*-rc*`触发`Build Pre-release`。
+
+### 双平台预发布（2.3.0-alpha.2起）
+
+- 同一标签构建Windows x64和macOS arm64，两边执行全量测试、真实媒体测试、冻结包原片预览与启动检查；全部成功后统一创建一个Pre-release。
+- 两个平台包分别为`XiaoXueToolbox_v版本_Windows_x64.zip`与`XiaoXueToolbox_v版本_macOS_arm64.zip`，均内置固定来源并校验SHA256的FFmpeg/ffprobe。
+- `tools/release_notes.py`只接受准确版本的CHANGELOG条目，并要求两个包齐全；Release正文内嵌两个包的SHA256，供用户及更新器校验。
+- 手动dispatch只构建验证并保存artifact；标签触发才公开发布。预发布设置`prerelease=true`、`latest=false`，不替换正式版更新通道。
+- Mac当前ad-hoc签名，尚未Developer ID公证；macOS 13实机、Intel版、VFR/HDR/4K/长GOP真实样本不能由固定帧率合成烟测替代。
 
 > 更新器说明（2.3.0 起）：更新暂存目录迁移到缓存目录（`PlatformPaths.cache_dir/update`），不再写入安装目录的 `_update`；待应用更新判定与启动恢复以缓存暂存区为准，旧布局残留会在无待应用更新时被清理。macOS 首版为 check-only（仅提示新版本并打开 Release 页面，不下载不替换）。
 

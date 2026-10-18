@@ -2,9 +2,13 @@
 
 **小雪工具箱** 是一个基于 FFmpeg 和 PyQt6 构建的轻量级视频处理工具，专为视频创作者设计。它提供了 Fluent Design 风格的现代化图形界面，无需记忆复杂的命令行参数，即可轻松完成视频压制、音频处理、封装转换等任务。
 
+当前双平台预发布：[v2.3.0-alpha.2](https://github.com/xueayi/XiaoXue-Video-Tools/releases/tag/v2.3.0-alpha.2)，提供Windows x64及macOS Apple Silicon安装包，均内置FFmpeg/ffprobe。新增当前视频的多片段截取拼接、原片预览和I/O打点；[查看更新日志](https://github.com/xueayi/XiaoXue-Video-Tools/blob/v2.3.0-alpha.2/CHANGELOG.md)。
+
 ## 主要功能
 
 *   **视频压制**: 支持 H.264/H.265 编码，提供多种画质预设（CRF/2-Pass），支持 NVENC 硬件加速。支持精确选择保留哪条音轨和字幕流。启动后自动检测可用编码器。
+*   **片段与预览**: 在高级设置前选择当前视频的一段或多段，按列表顺序拼接压制；支持手输时间、原片播放、拖动定位及I/O打点。
+*   **macOS Alpha**: 面向macOS 13+ Apple Silicon，提供Apple VideoToolbox H.264/HEVC及CPU编码。默认ad-hoc签名，尚未Developer ID公证；Intel包和最低系统实机验收尚未提供。
 *   **音频工具**: 支持视频音轨替换、音视频抽取（分离纯视频或纯音频，支持转码或复制）。
 *   **封装转换**: 将 MP4/MKV/MOV 等容器格式互转，不重新编码，速度极快。支持精确选择保留哪些流，以及输出自定义格式；转换前预检容器兼容性。
 *   **媒体元数据检测**: 使用 `ffprobe` 查看视频/音频/图片的完整流信息，包括每条音频流和字幕流的编号、语言标签等，辅助精准选择音轨/字幕。
