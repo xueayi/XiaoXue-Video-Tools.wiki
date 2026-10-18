@@ -2,12 +2,12 @@
 
 ## 系统要求与下载
 
-从[Release](https://github.com/xueayi/XiaoXue-Video-Tools/releases)下载对应系统的安装包。当前双平台预发布为[v2.3.0-alpha.4](https://github.com/xueayi/XiaoXue-Video-Tools/releases/tag/v2.3.0-alpha.4)，Release正文提供两份安装包SHA256校验和。
+从[Release](https://github.com/xueayi/XiaoXue-Video-Tools/releases)下载对应系统的安装包。当前版本为[v2.3.0](https://github.com/xueayi/XiaoXue-Video-Tools/releases/tag/v2.3.0)，Windows x64 与 macOS arm64 同处一个 Release，正文提供两份安装包 SHA256 校验和。
 
 | 平台 | 安装包 | 运行方式 |
 | --- | --- | --- |
-| Windows 10/11 x64 | `XiaoXueToolbox_v2.3.0-alpha.4_Windows_x64.zip` | 完整解压，双击`小雪工具箱.exe` |
-| macOS 13+ Apple Silicon | `XiaoXueToolbox_v2.3.0-alpha.4_macOS_arm64.zip` | 解压，将`小雪工具箱.app`拖入“应用程序” |
+| Windows 10/11 x64 | `XiaoXueToolbox_v2.3.0_Windows_x64.zip` | 完整解压，双击`小雪工具箱.exe` |
+| macOS 13+ Apple Silicon | `XiaoXueToolbox_v2.3.0_macOS_arm64.zip` | 解压，将`小雪工具箱.app`拖入“应用程序” |
 
 两种包均内置FFmpeg/ffprobe，无需另装或配置PATH。Windows不要单独移动exe或删除`_internal`；Mac不需要Homebrew。Mac包仅做ad-hoc签名，尚未Developer ID公证；如系统拦截，请确认下载来源后按macOS“隐私与安全性”提示打开。目前不提供Intel Mac包，macOS 13最低系统仍需实机验收。
 
@@ -17,7 +17,7 @@
 - macOS配置、数据、缓存及日志保存在用户`~/Library`，可在设置页查看和打开实际位置。
 - Windows可使用AviSynth/VSFilter字幕兼容模式；Mac隐藏此选项，字幕使用libass。
 - Mac支持Apple VideoToolbox H.264/HEVC和CPU编码；Apple质量值0–100，越高画质越好。
-- Mac首版检查更新后打开Release下载页；预发布不会替换正式版更新通道。
+- Mac 暂不支持应用内自更新：检查更新后打开 Release 下载页。
 
 ## 从源码运行
 
@@ -26,8 +26,8 @@
 ```bash
 git clone https://github.com/xueayi/XiaoXue-Video-Tools.git
 cd XiaoXue-Video-Tools
-# 使用本次预发布代码
-git checkout v2.3.0-alpha.4
+# 使用本次发布代码
+git checkout v2.3.0
 python -m venv .venv
 ```
 
