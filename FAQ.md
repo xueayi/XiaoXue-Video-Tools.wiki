@@ -18,7 +18,7 @@
 *   或者您可以下载源码自己运行。
 
 ## Q5: macOS如何安装，有哪些差异？
-**A**: [v2.3.0](https://github.com/xueayi/XiaoXue-Video-Tools/releases/tag/v2.3.0)提供macOS 13+ Apple Silicon原生`.app`，解压后拖入“应用程序”，无需Homebrew。支持Apple VideoToolbox与CPU编码，字幕使用libass；AviSynth仅Windows可用，Mac更新暂为检查版本并打开下载页。Mac包尚未Developer ID公证，最低系统实机及Intel版尚未验收/提供。
+**A**: [v3.1.0](https://github.com/xueayi/XiaoXue-Video-Tools/releases/tag/v3.1.0)提供macOS 13+ Apple Silicon原生`.app`，解压后拖入“应用程序”，无需Homebrew。支持Apple VideoToolbox与CPU编码，字幕使用libass；AviSynth仅Windows可用，Mac更新暂为检查版本并打开下载页。Mac包尚未Developer ID公证，最低系统实机及Intel版尚未验收/提供。
 
 ## Q6: 遇到 "Permission denied" 错误？
 **A**:
@@ -32,5 +32,5 @@
 ## Q8: 预览里看不到字幕，或者片段模式不能保留软字幕？
 **A**: 预览用于观察原片和I/O打点，不模拟导出字幕、缩放或压缩效果。外挂硬字幕会按原素材时间烧录并随片段走；内封软字幕需要重新编排时间轴，首版片段模式暂不支持，执行时会明确拒绝。需要保留软字幕可关闭片段模式。
 
-## Q9: Mac 能检查 ASS 字体并预览烧录效果吗？（开发分支，尚未发布）
+## Q9: Mac 能检查 ASS 字体并预览烧录效果吗？
 **A**: 「字体兼容增强」支持导入任务字体，检查真实字形/字重与缺字，并生成指定原片时间的字幕单帧快照。默认严格检查；允许替换会保留警告。无需安装系统字体，也不依赖 AviSynth。原片播放预览仍不显示字幕，效果快照单独生成；字体命中不代表 libass 与 VSFilter 所有排版和特效完全相同。测试用 MiSans Medium 缺少 `・`，整份字幕映射在严格模式下应失败。
