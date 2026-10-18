@@ -38,7 +38,7 @@
 
 GUI 层使用 **PyQt6** 构建，通过 `QThread` 异步调用执行器，保证界面不卡顿。
 
-`v2.3.0-alpha.3`新增单源片段链：`clip_plan.py`保存不可变区间计划，`clip_validation.py`经现有可取消runner逐段检查视频帧；`clip_editor.py`负责列表，`preview_panel.py`使用Qt Multimedia播放原片并记录显示帧PTS。摘要、进度与执行器共用片段快照。两平台PyInstaller均收集Qt Multimedia插件和动态库，冻结包通过`--media-diagnostics VIDEO --report JSON`验证解码与定位。
+`v2.3.0-alpha.4`新增单源片段链：`clip_plan.py`保存不可变区间计划，`clip_validation.py`经现有可取消runner逐段检查视频帧；`clip_editor.py`负责列表，`preview_panel.py`使用Qt Multimedia播放原片并记录显示帧PTS。摘要、进度与执行器共用片段快照。两平台PyInstaller均收集Qt Multimedia插件和动态库，冻结包通过`--media-diagnostics VIDEO --report JSON`验证解码与定位。
 
 ---
 

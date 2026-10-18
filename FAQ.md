@@ -18,7 +18,7 @@
 *   或者您可以下载源码自己运行。
 
 ## Q5: macOS如何安装，有哪些差异？
-**A**: [v2.3.0-alpha.3](https://github.com/xueayi/XiaoXue-Video-Tools/releases/tag/v2.3.0-alpha.3)提供macOS 13+ Apple Silicon原生`.app`，解压后拖入“应用程序”，无需Homebrew。支持Apple VideoToolbox与CPU编码，字幕使用libass；AviSynth仅Windows可用，Mac更新暂为检查版本并打开下载页。Mac包尚未Developer ID公证，最低系统实机及Intel版尚未验收/提供。
+**A**: [v2.3.0-alpha.4](https://github.com/xueayi/XiaoXue-Video-Tools/releases/tag/v2.3.0-alpha.4)提供macOS 13+ Apple Silicon原生`.app`，解压后拖入“应用程序”，无需Homebrew。支持Apple VideoToolbox与CPU编码，字幕使用libass；AviSynth仅Windows可用，Mac更新暂为检查版本并打开下载页。Mac包尚未Developer ID公证，最低系统实机及Intel版尚未验收/提供。
 
 ## Q6: 遇到 "Permission denied" 错误？
 **A**:
